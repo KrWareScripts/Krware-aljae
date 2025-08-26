@@ -1,0 +1,483 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/SaveManager.lua"))()
+local InterfaceManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/Addons/InterfaceManager.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "KR Hub" .. Fluent.Version,
+    SubTitle = "by KrWare",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+local function safeRun(url, allowTrue)
+    pcall(function()
+        loadstring(game:HttpGet(url, allowTrue or false))()
+    end)
+end
+local Tabs = {
+    Main = Window:AddTab({ Title = "Main", Icon = "star" }),
+    Universal = Window:AddTab({ Title = "Universal", Icon = "star" }),
+    StealABrainrot = Window:AddTab({ Title = "Steal A Brainrot", Icon = "star" }),
+    GrowAGarden = Window:AddTab({ Title = "Grow a Garden", Icon = "leaf" }),
+    Jailbreak = Window:AddTab({ Title = "Jailbreak", Icon = "key" }),
+    NightsInTheForest = Window:AddTab({ Title = "99 Nights in the Forest", Icon = "moon" }),
+    StrongestBattleGrounds = Window:AddTab({ Title = "The Strongest Battlegrounds", Icon = "sword" }),
+    SouthBronx = Window:AddTab({ Title = "South Bronx", Icon = "star" }),
+    MurderMystery2 = Window:AddTab({ Title = "Murder Mystery 2", Icon = "sword" }),
+    TotalDramaIsland = Window:AddTab({ Title = "Total Drama Island", Icon = "star" }),
+    Bedwars = Window:AddTab({ Title = "BedWars", Icon = "shield" }),
+    Arsenal = Window:AddTab({ Title = "Arsenal", Icon = "sword" }),
+    Piggy = Window:AddTab({ Title = "Piggy", Icon = "piggy-bank" }),
+    Brookhaven = Window:AddTab({ Title = "Brookhaven", Icon = "cloud-rain" }),
+    NaturalDisasterSurvival = Window:AddTab({ Title = "Natural Disaster Survival", Icon = "star" }),
+    ScarySpellings = Window:AddTab({ Title = "Scary Spellings", Icon = "star" }),
+    MuscleLegends = Window:AddTab({ Title = "Muscle Legends", Icon = "star" }),
+    SlapBattles = Window:AddTab({ Title = "Slap Battles", Icon = "star" }),
+    BladeBall = Window:AddTab({ Title = "Blade Ball", Icon = "star" }),
+    BuildAPlane = Window:AddTab({ Title = "Build A Plane", Icon = "star" }),
+    FlingThingsAndPeople = Window:AddTab({ Title = "Fling Things and People", Icon = "star" }),
+    FightInASchool = Window:AddTab({ Title = "Fight in a School", Icon = "sword" }),
+    TPSUltimateSoccer = Window:AddTab({ Title = "TPS Ultimate Soccer", Icon = "trophy" }),
+    BlueLockRivals = Window:AddTab({ Title = "Blue Lock Rivals", Icon = "trophy" }),
+    TowerOfHell = Window:AddTab({ Title = "Tower Of Hell", Icon = "apple" }),
+    TheGlassGame = Window:AddTab({ Title = "The Glass Game", Icon = "star" }),
+    SkyPushers = Window:AddTab({ Title = "Sky Pushers", Icon = "feather" }),
+    AnimeDefenders = Window:AddTab({ Title = "Anime Defenders", Icon = "feather" }),
+    BasketballZero = Window:AddTab({ Title = "Basketball Zero", Icon = "key" }),
+    PureSoccer = Window:AddTab({ Title = "Pure Soccer", Icon = "trophy" }),
+    TouchFootball = Window:AddTab({ Title = "Touch Football", Icon = "bell" }),
+    BloxFruits = Window:AddTab({ Title = "Blox Fruits", Icon = "sword" }),
+    InkGame = Window:AddTab({ Title = "Ink Game", Icon = "apple" })
+}
+Tabs.Main:AddButton({
+    Title = "Join the Discord Server!",
+    Description = "Click to join the Discord server",
+    Callback = function()
+        local InviteLink = "https://discord.gg/SpjH5fB4"
+        if setclipboard then
+            pcall(setclipboard, InviteLink)
+            pcall(function()
+                game:GetService("StarterGui"):SetCore("SendNotification", {
+                    Title = "Discord Link",
+                    Text = "Discord invite link copied to clipboard!",
+                    Duration = 5
+                })
+            end)
+        else
+            print("Join our Discord: " .. InviteLink)
+        end
+    end
+})
+
+Tabs.Main:AddButton({
+    Title = "Credits",
+    Description = "Credits To All The Script Makers in my hub yall are awesome ❤️ Credits to rf24comp for creating the tabs. :)",
+    Callback = function()
+        pcall(function()
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title = "Credits",
+                Text = "Huge thanks to all script makers! ❤️ Special thanks to rf24comp for the tabs!",
+                Duration = 6
+            })
+        end)
+    end
+})
+-- UNIVERSAL
+Tabs.Universal:AddButton({ Title = "YAHRM Universal", Description = "Universal Script", Callback = function() safeRun("https://rawscripts.net/raw/Universal-Script-YARHM-12403") end })
+Tabs.Universal:AddButton({ Title = "Solara Hub", Description = "415 Games | Keyless", Callback = function() safeRun("https://rawscripts.net/raw/Universal-Script-Solara-Hub-415-Games-Keyless-Best-Scripthub-45360") end })
+Tabs.Universal:AddButton({ Title = "Neo Hub", Description = "Universal hub", Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/necode102/-loader-100/refs/heads/main/loader.lua"))() end })
+Tabs.Universal:AddButton({ Title = "Touch Fling", Description = "Touch fling script", Callback = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/long191910/all-my-roblox-script/refs/heads/main/touchfling.lua"))() end })
+
+-- STEAL A BRAINROT
+Tabs.StealABrainrot:AddButton({ Title = "Devil Hub", Callback = function() safeRun("https://raw.githubusercontent.com/DynaFetchy/Scripts/refs/heads/main/Loader.lua") end })
+Tabs.StealABrainrot:AddButton({ Title = "Frost HUB", Callback = function() safeRun("https://pandadevelopment.net/virtual/file/0988845b2372c5ee") end })
+Tabs.StealABrainrot:AddButton({ Title = "Palm Hub", Callback = function() safeRun("https://raw.githubusercontent.com/znF7/PalmExploits/refs/heads/exploit/PALMstealAbrainrotV1.lua") end })
+
+-- GROW A GARDEN – TOP 10 SCRIPTS
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Riican Auto Farm",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/riican/GrowAGarden/refs/heads/main/Main.Lua"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Summer Harvest Dupe",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/growagard-script/GrowaGardenScript/refs/heads/main/SummerHarvest.lua"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Moma Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/n3xkxp3rl/Moma-Hub/refs/heads/main/GrowAGarden.lua"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Hakariq No-Key",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/hakariqScripts/Roslina/refs/heads/main/Ro"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Depthso AutoFarm",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/depthso/Grow-a-Garden/refs/heads/main/autofarm.lua"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Infinite Seeds (Gumanba)",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/gumanba/Scripts/refs/heads/main/GrowaGarden", true))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "Doggo Script",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/doggoman230/growagarden/refs/heads/main/script"))()
+  end
+})
+
+Tabs.GrowAGarden:AddButton({
+  Title = "SpaceHub Multi",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/ago106/SpaceHub/refs/heads/main/Multi"))()
+  end
+})
+
+-- JAILBREAK
+Tabs.Jailbreak:AddButton({ Title = "Jailbreak Hub", Callback = function() safeRun('https://raw.githubusercontent.com/BlitzIsKing/UniversalFarm/main/Loader/Regular') end })
+Tabs.Jailbreak:AddButton({ Title = "Sensation Hub", Callback = function() safeRun("https://rawscripts.net/raw/Jailbreak-Sensation-V2-11619") end })
+
+-- 99 NIGHTS IN THE FOREST
+Tabs.NightsInTheForest:AddButton({
+  Title = "H4xScripts Loader",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/H4xScripts/Loader/refs/heads/main/loader.lua", true))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "VEX Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/yoursvexyyy/VEX-OP/refs/heads/main/99%20nights%20in%20the%20forest"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "Overflow Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/OverflowBGSI/Overflow/refs/heads/main/loader.txt"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "Gad Forest Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://pastebin.com/raw/gHQGTNYH"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "Speed Hub X",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua", true))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "VoidWare / VWExtra",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VWExtra/main/NightsInTheForest.lua", true))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "Hutao Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/SLK-gaming/Hutao-Hub/refs/heads/main/99-Nights-In-The-Forest.txt"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "KiKi-Ware",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/KiKi-Ware/Roblox/refs/heads/main/Key"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "m00ndiety Script",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/m00ndiety/99-nights-in-the-forest/refs/heads/main/Main"))()
+  end
+})
+
+Tabs.NightsInTheForest:AddButton({
+  Title = "Syzen Hub (No-Key)",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Black69Weed-dev/99-Night-in-the-forest/main/99%20nights%20in%20the%20forest.lua"))()
+  end
+})
+
+-- STRONGEST BATTLEGROUNDS – TOP 10 SCRIPTS
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Arsenic Hub Reborn",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/JakeScripterz/Arsenic/refs/heads/main/Arsenic%20Hub%20Reborn.txt"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Speed Hub X",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua", true))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "NS Hub (Solara Loader)",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/OhhMyGehlee/TSBG/main/Solara"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Auto Farm Loader",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/FFJ1/Roblox-Exploits/main/scripts/Loader.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Phantasm V2.0",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/ATrainz/Phantasm/refs/heads/main/Games/TSB.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Forge Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Skzuppy/forge-hub/main/loader.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Auto Abilities (Luarmor)",
+  Callback = function()
+    loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/d8824b23a4d9f2e0d62b4e69397d206b.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Napoleon Hub",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/raydjs/napoleonHub/refs/heads/main/src.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "OP Free GUI (MainHub)",
+  Callback = function()
+    loadstring(game:HttpGet("https://nicuse.xyz/MainHub.lua"))()
+  end
+})
+
+Tabs.StrongestBattleGrounds:AddButton({
+  Title = "Infernium Script",
+  Callback = function()
+    loadstring(game:HttpGet("https://infernium.xyz/tsb.lua", true))()
+  end
+})
+
+-- SOUTH BRONX
+Tabs.SouthBronx:AddButton({ Title = "Nexus Hub", Callback = function() safeRun("https://raw.githubusercontent.com/An3s13k/South-Bronx/refs/heads/main/Nexus") end })
+
+-- MURDER MYSTERY 2
+Tabs.MurderMystery2:AddButton({ Title = "Noova Hub", Callback = function() safeRun('https://raw.githubusercontent.com/NoovaScripts/roblox/refs/heads/main/MM2') end })
+Tabs.MurderMystery2:AddButton({ Title = "Soulna Hub", Callback = function() safeRun("https://soluna-script.vercel.app/murder-mystery-2.lua", true) end })
+
+-- TOTAL DRAMA ISLAND
+Tabs.TotalDramaIsland:AddButton({ Title = "Total Drama Hub", Callback = function() safeRun("https://raw.githubusercontent.com/VulnerablExpo/rblx/refs/heads/main/zerodaylol.txt") end })
+
+-- BEDWARS
+Tabs.Bedwars:AddButton({ Title = "Voidware Vape Old", Callback = function() safeRun("https://raw.githubusercontent.com/VapeVoidware/vapevoidware/main/NewMainScript.lua", true) end })
+Tabs.Bedwars:AddButton({ Title = "Voidware Vape Rewrite", Callback = function() safeRun("https://raw.githubusercontent.com/VapeVoidware/VWRewrite/main/NewMainScript.lua", true) end })
+
+-- ARSENAL
+Tabs.Arsenal:AddButton({ Title = "Tbao Hub", Callback = function() safeRun("https://raw.githubusercontent.com/tbao143/thaibao/main/TbaoHubArsenal") end })
+
+-- PIGGY
+Tabs.Piggy:AddButton({ Title = "Piggy Hub", Callback = function() safeRun("https://pastefy.app/Ki0tnsa9/raw") end })
+
+-- BROOKHAVEN
+Tabs.Brookhaven:AddButton({ Title = "Brookhaven Hub", Callback = function() safeRun("https://rawscripts.net/raw/Brookhaven-RP-Sander-XY-35845") end })
+
+-- NATURAL DISASTER SURVIVAL
+Tabs.NaturalDisasterSurvival:AddButton({ Title = "NDS Hub", Callback = function() safeRun("https://rawscripts.net/raw/Natural-Disaster-Survival-Mythixz-Hub-45698") end })
+
+-- SCARY SPELLINGS
+Tabs.ScarySpellings:AddButton({ Title = "Scary Spellings Script", Callback = function() safeRun("https://rawscripts.net/raw/Scary-Spelling-No-Hub-Name-40716") end })
+
+-- MUSCLE LEGENDS
+Tabs.MuscleLegends:AddButton({ Title = "Muscle Legends Script", Callback = function() safeRun("https://rawscripts.net/raw/X2-Muscle-Legends-Advanced-Autofarm-33066") end })
+
+-- SLAP BATTLES
+Tabs.SlapBattles:AddButton({ Title = "Slap Battles Script", Callback = function() safeRun("https://rawscripts.net/raw/UPDATE-Slap-Battles-Forge-Hub-18488") end })
+
+-- BLADE BALL
+Tabs.BladeBall:AddButton({ Title = "Blade Ball Script", Callback = function() safeRun("https://rawscripts.net/raw/Universal-Script-Argon-Hub-X-Blade-Ball-OP-48528") end })
+
+-- BUILD A PLANE
+Tabs.BuildAPlane:AddButton({ Title = "Build A Plane Script", Callback = function() safeRun("https://rawscripts.net/raw/UPD-Build-A-Plane-ARBIX-HUB-DUPE-MONEY-AUTO-FARM-GOD-MODE-48319") end })
+
+-- FLING THINGS AND PEOPLE
+Tabs.FlingThingsAndPeople:AddButton({ Title = "FTAP Script", Callback = function() safeRun("https://hahaxio7777.dpdns.org/resources?file=FTAP-Encrypted.txt") end })
+
+-- FIGHT IN A SCHOOL
+Tabs.FightInASchool:AddButton({
+    Title = "Fight in A School (BE CAREFUL MAY BE DETECTED)",
+    Callback = function()
+        safeRun("https://raw.githubusercontent.com/Prosexy/Demonic-HUB-V2/main/DemonicHub_V2.lua", true)
+    end
+})
+
+-- TPS ULTIMATE SOCCER
+Tabs.TPSUltimateSoccer:AddButton({ Title = "TPS Ultimate Script", Callback = function() safeRun('https://raw.githubusercontent.com/Benmuhammed7/bestpitchscripts/refs/heads/main/TpsUltimateReach') end })
+
+Tabs.LegendsOfSpeed = Window:AddTab({ Title = "Legends of Speed", Icon = "book" })
+Tabs.LegendsOfSpeed:AddButton({
+    Title = "Desynced Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://ervcommunity.com/desynced.lua", true))()
+    end
+})
+
+Tabs.BlueLockRivals:AddButton({
+  Title = "Pastefy Loader",
+  Callback = function()
+    loadstring(game:HttpGet("https://pastefy.app/ZcC3BzKb/raw", true))()
+  end
+})
+
+Tabs.BlueLockRivals:AddButton({
+  Title = "IAmJamal10 Script",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/IAmJamal10/Scripts/refs/heads/main/BlueLock"))()
+  end
+})
+
+Tabs.BlueLockRivals:AddButton({
+  Title = "LHking123 Script",
+  Callback = function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/LHking123456/jvJzb8FPs5TuR/refs/heads/main/BLRivals"))()
+  end
+})
+
+Tabs.BlueLockRivals:AddButton({
+  Title = "Infinite Stamina Exploit",
+  Callback = function()
+    local args = { [1] = 0/0 }
+    game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("Knit"):WaitForChild("Services"):WaitForChild("StaminaService"):WaitForChild("RE"):WaitForChild("DecreaseStamina"):FireServer(unpack(args))
+  end
+})
+Tabs.TowerOfHell:AddButton({
+    Title = "Cool Hub",
+    Description = "Cool Hub for Tower Of Hell",
+    Callback = function()
+      loadstring(game:HttpGet("https://coolxplo.github.io/DP-HUB-coolxplo/Tower%20Of%20Hell.lua", true))()
+    end
+})
+Tabs.TheGlassGame:AddButton({
+    Title = "Helixa Hub",
+    Description = "Load the Helixa Hub script",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Benmuhammed7/Theglassgame.script.lua/refs/heads/main/Ayayaay"))()
+    end
+})
+Tabs.SkyPushers:AddButton({
+    Title = "Sky Pushers Anti Fall",
+    Description = "Enable Anti-Fall for Sky Pushers",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Sky-Pushers-SQUID-GAME-3-Simple-Anti-Fall-49439"))()
+    end
+})
+Tabs.PureSoccer:AddButton({
+    Title = "Nevixils Pure Soccer Script",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ryte-e/Scripts/refs/heads/main/PureSoccer/PureSoccerexp"))()
+    end
+})
+Tabs.PureSoccer:AddButton({
+    Title = "Rexilla Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Touch-Football-Rexilla-Hub-XYZ"))()
+    end
+})
+Tabs.BasketballZero:AddButton({
+    Title = "Zero Script (KEY)",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/UPD-Basketball:-Zero-BASKETBALL-ZERO-BEST-SCRIPT-41404"))()
+    end
+})
+
+Tabs.BasketballZero:AddButton({
+    Title = "Infinite Spin Script (KEY)",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/EMPEROR-Basketball:-Zero-Basketball-Zero-Infinite-Spin-41062"))()
+    end
+})
+Tabs.AnimeDefenders:AddButton({
+    Title = "02Z Script (KEY)",
+    Callback = function()
+        loadstring(game:HttpGet("https://pastefy.app/kJbAQg3x/raw", true))()
+    end
+})
+
+Tabs.AnimeDefenders:AddButton({
+    Title = "HSz Main Script (KEY)",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/siradaniy/Script_HSz/main/HSz_Main.lua", true))()
+    end
+})
+Tabs.TouchFootball:AddButton({
+    Title = "Ness Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Touch-Football-NessHub-G1-30911"))()
+    end
+})
+Tabs.TouchFootball:AddButton({
+    Title = "Bloxy Hub (KEY)",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Touch-Football-BLOXY-TOUCH-FOOTBALL-35252"))()
+    end
+})
+
+local BloxFruitsTab = Tabs.BloxFruits
+
+BloxFruitsTab:AddButton({
+    Title = "🐼 Panda Hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://pandadevelopment.net/virtual/file/56dfc1e6b91e1b30"))()
+    end
+})
+
+local InkGameTab = Tabs.InkGame
+
+InkGameTab:AddButton({
+    Title = "Ringta",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/wefwef127382/inkgames.github.io/refs/heads/main/ringta.lua"))()
+    end
+})
